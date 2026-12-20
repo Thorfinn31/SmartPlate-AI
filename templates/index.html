@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartPlate AI | Prevent Food Waste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">f</span><span>smartplate<span class="brand-ai">.ai</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+    <a class="nav-link" href="#inventory"><span>◫</span> My inventory</a>
+    <a class="nav-link" href="#assistant"><span>✳</span> AI assistant</a>
+    <a class="nav-link" href="#waste"><span>↗</span> Waste log</a>
+    <div class="sidebar-bottom">
+      <div class="sdg-card"><div class="sdg-number">12</div><div><b>Responsible consumption</b><small>United Nations SDG</small></div></div>
+      <div class="profile"><div class="avatar">U</div><div><b>My kitchen</b><small>Personal workspace</small></div></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="mobile-brand">smartplate<span>.ai</span></div>
+      <div class="topbar-note"><span class="live-dot"></span> Your kitchen, a little more sustainable</div>
+      <div class="date-pill" id="todayLabel"></div>
+    </header>
+
+    <section class="welcome" id="overview">
+      <div>
+        <div class="eyebrow">YOUR SUSTAINABLE KITCHEN</div>
+        <h1>Good food deserves<br><em>a good plan.</em></h1>
+        <p>Keep track of what you have, use it before it goes to waste, and make every ingredient count.</p>
+      </div>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="sun"></div><div class="leaf leaf-one">✦</div><div class="leaf leaf-two">✦</div>
+        <div class="bowl"><span>🥑</span><span>🥕</span><span>🍅</span></div>
+        <div class="art-caption">Less waste. More taste.</div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-top"><span>Items in inventory</span><span class="stat-icon green">◫</span></div><strong id="totalItems">0</strong><small>Food items you're tracking</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Use soon</span><span class="stat-icon orange">◷</span></div><strong id="expiringItems">0</strong><small>Items due within 3 days</small></article>
+      <article class="stat-card"><div class="stat-top"><span>Waste entries</span><span class="stat-icon blue">↗</span></div><strong id="wasteEntries">0</strong><small id="wasteQuantity">0 units recorded</small></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel inventory-panel" id="inventory">
+        <div class="panel-heading"><div><div class="eyebrow">KEEP AN EYE ON IT</div><h2>My food inventory</h2></div><button class="primary-btn" id="openAdd">＋ Add food</button></div>
+        <div class="inventory-toolbar"><span id="inventoryCount">0 items</span><span class="sort-note">Sorted by earliest expiry</span></div>
+        <div id="foodList" class="food-list"><div class="empty-state">Your inventory is waiting.<br><span>Add your first food item to get started.</span></div></div>
+      </div>
+
+      <div class="panel assistant-panel" id="assistant">
+        <div class="assistant-head"><div class="ai-symbol">✳</div><div><div class="eyebrow">YOUR SMART KITCHEN COMPANION</div><h2>SmartPlate AI</h2></div><span class="ai-status">READY</span></div>
+        <p class="assistant-intro">Plan meals around your existing groceries, prioritise ingredients and reduce unnecessary purchases.</p>
+        <div class="prompt-box"><span>✦</span><div><b>What can I cook today?</b><small>Get meal ideas from your inventory</small></div></div>
+        <div class="prompt-box"><span>◷</span><div><b>What should I use first?</b><small>Prioritise items nearing their listed expiry date</small></div></div>
+        <button class="ai-btn" id="analyzeBtn">✳ Analyse my inventory <span>→</span></button>
+        <div id="aiResults" class="ai-results hidden"></div>
+      </div>
+    </section>
+
+    <section class="content-grid extra-grid">
+      <div class="panel" id="shopping">
+        <div class="eyebrow">BUY ONLY WHAT YOU NEED</div><h2>Smart shopping check</h2>
+        <p class="section-subtitle">Check whether an item is already in your pantry before buying it.</p>
+        <form id="shoppingForm" class="shopping-form"><input name="name" placeholder="e.g. milk, tomatoes, rice" aria-label="Item to check" required><button class="primary-btn" type="submit">Check pantry</button></form>
+        <div id="shoppingResult" class="shopping-result" aria-live="polite"></div>
+      </div>
+      <div class="panel" id="predictions">
+        <div class="eyebrow">PREVENT WASTE EARLY</div><h2>Waste risk alerts</h2>
+        <p class="section-subtitle">Items with listed dates approaching within three days.</p>
+        <div id="riskList" class="waste-list"><div class="empty-state compact">Checking your inventory…</div></div>
+        <small class="risk-disclaimer">Date-based planning alerts only; not a food-safety assessment.</small>
+      </div>
+    </section>
+
+    <section class="panel waste-panel" id="waste">
+      <div class="panel-heading"><div><div class="eyebrow">LEARN FROM EVERY BITE</div><h2>Waste log</h2></div><button class="secondary-btn" id="openWaste">＋ Record waste</button></div>
+      <p class="section-subtitle">Recording what gets wasted can help you make better shopping and storage decisions.</p>
+      <div id="wasteList" class="waste-list"><div class="empty-state compact">No waste recorded yet. That's a good start.</div></div>
+    </section>
+
+    <footer><span>SMARTPLATE AI</span> Built for a more responsible food future · United Nations SDG 12</footer>
+  </main>
+</div>
+
+<div class="modal-backdrop hidden" id="foodModal">
+  <div class="modal">
+    <button class="close-btn" data-close="foodModal">×</button>
+    <div class="eyebrow">PANTRY MANAGEMENT</div><h2 id="foodModalTitle">Add food item</h2>
+    <form id="foodForm"><input type="hidden" name="food_id">
+      <label>Food name<input name="name" placeholder="e.g. Tomatoes" required></label>
+      <div class="form-row"><label>Quantity<input name="quantity" type="number" min="0.1" step="0.1" value="1" required></label><label>Unit<select name="unit"><option>item</option><option>kg</option><option>g</option><option>litre</option><option>packet</option><option>dozen</option></select></label></div>
+      <div class="form-row"><label>Category<select name="category"><option>Vegetables</option><option>Fruits</option><option>Dairy</option><option>Grains</option><option>Bakery</option><option>Meat & fish</option><option>Other</option></select></label><label>Expiry / best-before date<input name="expiry_date" type="date" required></label></div>
+      <button class="primary-btn full-btn" type="submit">Save to inventory</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop hidden" id="wasteModal">
+  <div class="modal">
+    <button class="close-btn" data-close="wasteModal">×</button>
+    <div class="eyebrow">TRACK AND IMPROVE</div><h2>Record food waste</h2>
+    <form id="wasteForm">
+      <label>Food item<input name="food_name" placeholder="e.g. Spinach" required></label>
+      <label>Quantity<input name="quantity" type="number" min="0.1" step="0.1" value="1" required></label>
+      <label>Reason<select name="reason"><option>Expired</option><option>Over-purchased</option><option>Stored incorrectly</option><option>Leftovers</option><option>Other</option></select></label>
+      <button class="primary-btn full-btn" type="submit">Save waste entry</button>
+    </form>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
